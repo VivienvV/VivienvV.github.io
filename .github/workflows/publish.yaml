@@ -67,20 +67,21 @@ jobs:
           else
             echo "public directory is missing"
           fi
-      - name: Prepare artifact (preserve symlinks, then remove)
+      - name: Clean public (remove symlinks)
         run: |
-          mkdir -p public-for-artifact
-          # Copy files without following symlinks to avoid pulling repository sources
-          rsync -a --delete public/ public-for-artifact/
-          # Remove any symlinks inside the artifact (Pages disallows symlinks)
-          find public-for-artifact -type l -print -exec rm -f {} + || true
-          du -sh public-for-artifact
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+          # Ensure public exists and remove any symlinks inside it
+          if [ -d public ]; then
+            find public -type l -print -exec rm -f {} + || true
+            echo "public cleaned"
+            du -sh public || true
+          else
+            echo "public directory missing"
+            exit 1
+          fi
+      - name: Upload pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
-          name: github-pages
-          path: public-for-artifact/**
-          if-no-files-found: error
+          path: ./public
 
   # Deploy website to GitHub Pages hosting
   deploy:
