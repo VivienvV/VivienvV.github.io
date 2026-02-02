@@ -51,11 +51,18 @@ jobs:
         run: |
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Prepare artifact (dereference symlinks)
+        run: |
+          mkdir -p public-for-artifact
+          rsync -a --delete --copy-links public/ public-for-artifact/
+          # remove any remaining symlinks just in case
+          find public-for-artifact -type l -print -exec rm -f {} +
+          du -sh public-for-artifact
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: github-pages
-          path: ./public
+          path: ./public-for-artifact
 
   # Deploy website to GitHub Pages hosting
   deploy:
