@@ -1,0 +1,70 @@
+<section id="papers" class="relative hbb-section blox-collection" style="padding:2.5rem 0">
+  <div class="home-section-bg"></div>
+  <div class="featured-center-container">
+    <div class="row justify-content-center">
+      <div class="col-12">
+      <div class="section-heading mb-3 text-center"><h1 class="mb-0">Featured Publications</h1></div>
+      <div class="row featured-grid-row">
+      {{ $pages := (where .Site.RegularPages "Type" "publication") }}
+      {{ $featured := where $pages "Params.featured" true }}
+      {{ $sorted := sort $featured "Date" "desc" }}
+      {{ range $i, $p := $sorted }}
+        <div class="col-12 col-md-6 col-lg-4 featured-card-col">
+          <div class="group cursor-pointer featured-item">
+            <div class="overflow-hidden rounded-md bg-gray-100 transition-all hover:scale-105 dark:bg-gray-800 featured-media">
+              <a class="relative block" href="{{ $p.RelPermalink }}">
+                {{ with $p.Params.image }}
+                  {{ if .image }}
+                    <img alt="{{ $p.Title }}" src="{{ .image | relURL }}" loading="lazy" />
+                  {{ else if .src }}
+                    <img alt="{{ $p.Title }}" src="{{ .src | relURL }}" loading="lazy" />
+                  {{ else }}
+                    {{ with $p.Resources.ByType "image" | first }}
+                      <img alt="{{ $p.Title }}" src="{{ .RelPermalink }}" loading="lazy" />
+                    {{ else }}
+                      <div style="width:100%;height:200px;background:#f3f5f6"></div>
+                    {{ end }}
+                  {{ end }}
+                {{ else }}
+                  {{ with $p.Resources.ByType "image" | first }}
+                    <img alt="{{ $p.Title }}" src="{{ .RelPermalink }}" loading="lazy" />
+                  {{ else }}
+                    <div style="width:100%;height:200px;background:#f3f5f6"></div>
+                  {{ end }}
+                {{ end }}
+              </a>
+            </div>
+            <div>
+              <div>
+                {{ with $p.Params.publication_types }}
+                  <div class="mt-3"><span class="inline-block text-xs font-medium tracking-wider uppercase text-primary-700">{{ index . 0 }}</span></div>
+                {{ end }}
+                <h2 class="text-lg font-semibold leading-snug tracking-tight mt-2"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+                <div class="grow"><p class="mt-2 line-clamp-3 text-sm text-gray-500"><a href="{{ $p.RelPermalink }}">
+                  {{/* Excerpt logic: prefer explicit summary; otherwise use first paragraph of content */}}
+                  {{ $excerpt := "" }}
+                  {{ if $p.Summary }}
+                    {{ $excerpt = $p.Summary | plainify | truncate 240 }}
+                  {{ else }}
+                    {{ $plain := $p.Content | plainify }}
+                    {{ $paras := split $plain "\n\n" }}
+                    {{ if gt (len $paras) 0 }}
+                      {{ $excerpt = index $paras 0 | truncate 240 }}
+                    {{ else }}
+                      {{ $excerpt = $plain | truncate 240 }}
+                    {{ end }}
+                  {{ end }}
+                  {{ $excerpt }}
+                </a></p></div>
+                <div class="flex-none"><div class="mt-3 text-gray-500"><time class="truncate text-sm" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "Jan 2, 2006" }}</time></div></div>
+              </div>
+            </div>
+            <a class="featured-link" href="{{ $p.RelPermalink }}" aria-label="Open {{ $p.Title }}"></a>
+          </div>
+        </div>
+      {{ end }}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

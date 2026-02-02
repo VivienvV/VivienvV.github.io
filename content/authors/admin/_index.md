@@ -120,7 +120,7 @@ social:
 highlight_name: true
 ---
 
-I am a PhD Candidate in Artificial Intelligence for Breast Cancer Research, working with Jonas Teuwen and Eric Marcus as part of the [AI for Oncology Lab](https://aiforoncology.nl/) at the Netherlands Cancer Institute. I am also part of the Breast Imaging Group of Ritse Mann at the Radboud University Medical Centre.  In addition, I work closely with Katja Pinker-Domenig at the [Memorial Sloan Kettering Cancer Institute](https://www.mskcc.org/cancer-care/doctors/katja-pinker-domenig).
+I am a PhD Candidate in Artificial Intelligence for Breast Cancer Research, under supervision of Kevin Groot-Lipman, Ritse Mann and Jonas Teuwen, as part of the [AI for Oncology Lab](https://aiforoncology.nl/) at the Netherlands Cancer Institute. I am also part of the Breast Imaging Group at the Radboud University Medical Centre.  In addition, I work together with the [Columbia University Irving Medical Center
+]([https://www.columbiaradiology.org/about-us/divisions/division-breast-imaging]).
 
-My research concerns the use of fundamental deep learning and computer vision for enhancing breast cancer care.  
-{style="text-align: justify;"}
+My research focuses on developing large-scale vision foundation models for MRI, with an emphasis on learning robust, transferable representations from imaging data. By adapting these models to downstream clinical tasks, my work aims to improve [personalization](/project/aiembrace) across the breast cancer care pathway.

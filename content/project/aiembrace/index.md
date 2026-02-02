@@ -32,7 +32,9 @@ url_video: ''
 slides: ""
 ---
 
-Breast cancer is a leading cause of morbidity and mortality among women worldwide, with early detection and better treatment playing crucial roles in improving patient outcomes. The integration of artificial intelligence (AI) in the analysis of breast imaging has the potential to revolutionize the field of breast cancer diagnostics and guide treatment decisions. This project aims to develop personalized, risk-based strategies for breast cancer detection and treatment, minimizing the impact of this disease on both individuals and society.
+Breast cancer is a leading cause of morbidity and mortality among women worldwide, with early detection and better treatment playing crucial roles in improving patient outcomes. The integration of artificial intelligence (AI) in the analysis of breast imaging has the potential to revolutionize the field of breast cancer diagnostics and guide treatment decisions. 
+
+Breast cancer is a leading cause of morbidity and mortality among women worldwide, with early detection and better treatment playing crucial roles in improving patient outcomes. The integration of artificial intelligence (AI) in the analysis of breast imaging has the potential to revolutionize the field of breast cancer diagnostics and guide treatment decisions. aiEMBRACE is a collaborative project between [the Netherlands Cancer Institute (NKI)](https://www.nki.nl/), [Radboud University Medical Center](https://www.radboudumc.nl/en/research/research-groups/breast-imaging), and [ScreenPoint Medical](https://screenpoint-medical.com/). The project aims to develop personalized, risk-based strategies for breast cancer detection and treatment, minimizing the impact of this disease on both individuals and society.
 
 The components of this project are:
 - Evaluating image-based risk assessment for women undergoing screening examinations in order to enhance personalized screening strategies.

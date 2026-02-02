@@ -165,3 +165,104 @@ html body#top.page-wrapper div.page-header.header--fixed header nav#navbar-main.
 
 
 }
+
+// Publication Citation Styling
+.publication-citation-wrapper {
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 4px;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    
+    &:hover {
+        background-color: rgba(69, 67, 113, 0.05);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .publication-citation-content {
+        color: #000 !important;
+        text-decoration: none;
+        
+        a:not(.btn):not(.publication-buttons) {
+            color: #000 !important;
+            text-decoration: none;
+            
+            &:hover {
+                color: #454371 !important;
+                text-decoration: none;
+            }
+        }
+    }
+    
+    .publication-title {
+        color: #000 !important;
+        text-decoration: none !important;
+        
+        &:hover {
+            color: #454371 !important;
+            text-decoration: none !important;
+        }
+    }
+    
+    .publication-text {
+        color: #000 !important;
+    }
+    
+    .publication-authors,
+    .publication-venue {
+        color: #000 !important;
+    }
+    
+    // Override any purple link colors
+    a:not(.btn):not(.publication-buttons) {
+        color: #000 !important;
+        
+        &:hover {
+            color: #454371 !important;
+        }
+    }
+    
+    .publication-buttons {
+        position: relative;
+        z-index: 10;
+        pointer-events: auto;
+        
+        a, button {
+            pointer-events: auto;
+        }
+    }
+}
+
+.dark {
+    .publication-citation-wrapper {
+        &:hover {
+            background-color: rgba(174, 173, 197, 0.1);
+        }
+        
+        .publication-citation-content {
+            color: #fff !important;
+            
+            a {
+                color: #fff !important;
+                
+                &:hover {
+                    color: #aeadc5 !important;
+                }
+            }
+        }
+        
+        .publication-title {
+            color: #fff !important;
+            
+            &:hover {
+                color: #aeadc5 !important;
+            }
+        }
+        
+        .publication-authors,
+        .publication-venue {
+            color: #fff !important;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+{{ define "main" }}
+<div class="page-body">
+  <div class="pub">
+    <div class="article-container pt-3">
+      <h1>{{ .Title }}</h1>
+      <div class="article-metadata">
+        <div>
+          {{- if .Params.authors -}}
+            {{- range $i, $a := .Params.authors }}
+              <span>{{ $a }}</span>{{ if lt (add $i 1) (len $.Params.authors) }}, {{ end }}
+            {{- end -}}
+          {{- else if .Params.author -}}
+            <span>{{ .Params.author }}</span>
+          {{- end -}}
+        </div>
+        <span class="article-date">{{ .Date.Format "January, 2006" }}</span>
+      </div>
+      <div class="btn-links mb-3">
+        {{ partial "page_links.html" (dict "page" . "is_list" false) }}
+      </div>
+    </div>
+
+    {{/* Render header image. Support multiple front-matter shapes: string, table with `image` or `src`, or page resource. */}}
+    {{ $img := "" }}
+    {{ with .Params.image }}
+      {{ if .image }}
+        {{ $img = .image }}
+      {{ else if .src }}
+        {{ $img = .src }}
+      {{ else }}
+        {{ $img = . }}
+      {{ end }}
+    {{ end }}
+    {{ if eq $img "" }}
+      {{ with .Resources.ByType "image" | first }}
+        {{ $img = .RelPermalink }}
+      {{ end }}
+    {{ end }}
+    {{ with $img }}
+    <div class="article-container featured-image-wrapper">
+      <img src="{{ . | relURL }}" alt="{{ $.Title }}" class="article-banner featured-image">
+    </div>
+    {{ end }}
+
+    <div class="article-container">
+      {{ .Content }}
+    </div>
+  </div>
+</div>
+{{ end }}

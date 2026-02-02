@@ -50,63 +50,75 @@ sections:
   #     username: admin
   #   design:
   #     columns: '1'
-  - block: experience
-    content:
-      title: Experience
-      # Date format for experience
-      #   Refer to https://docs.hugoblox.com/customization/#date-format
-      date_format: Jan 2006
-      # Experiences.
-      #   Add/remove as many `experience` items below as you like.
-      #   Required fields are `title`, `company`, and `date_start`.
-      #   Leave `date_end` empty if it's your current employer.
-      #   Begin multi-line descriptions with YAML's `|2-` multi-line prefix.
-      items:
-        - title: PhD Candidate
-          company: Netherlands Cancer Institute
-          company_url: ''
-          company_logo: NKI
-          location: Amsterdam, the Netherlands
-          date_start: '2023-11-01'
-          date_end: ''
-          description:
-          
-        - title: Project Assistent
-          company: VHTO
-          company_url: ''
-          company_logo: vhto
-          location: Amsterdam, the Netherlands
-          date_start: '2023-10-01'
-          date_end: '2021-09-01'
-          description: Teaching of coding workshops at primary and secondary schools and contributing to new, research-based interventions that help to break gender-stereotypes surrounding tech.
+  # - block: experience
+  #   content:
+  #     title: Experience
+  #     date_format: Jan 2006
+  #     items:
+  #       - title: PhD Candidate
+  #         company: Netherlands Cancer Institute
+  #         company_url: ''
+  #         company_logo: NKI
+  #         location: Amsterdam, the Netherlands
+  #         date_start: '2023-11-01'
+  #         date_end: ''
+  #         description:
+  #       - title: Project Assistent
+  #         company: VHTO
+  #         company_url: ''
+  #         company_logo: vhto
+  #         location: Amsterdam, the Netherlands
+  #         date_start: '2023-10-01'
+  #         date_end: '2021-09-01'
+  #         description: Teaching of coding workshops at primary and secondary schools and contributing to new, research-based interventions that help to break gender-stereotypes surrounding tech.
+  #       - title: SGI Research Fellow
+  #         company: Massachusets Institute of Technology
+  #         company_url: ''
+  #         company_logo: mit
+  #         location: ''
+  #         date_start: '2022-07-01'
+  #         date_end: '2022-09-01'
+  #         description:
+  #       - title: Teaching Assistent
+  #         company: University of Amsterdam
+  #         company_url: ''
+  #         company_logo: uva
+  #         location: Amsterdam, the Netherlands
+  #         date_start: '2023-11-01'
+  #         date_end: ''
+  #         description: |2-
+  #           Teaching of Bsc Artificial Intelligence courses:
+  #           * Introduction to Artificial Intelligence 
+  #           * Introduction to Cognitive Psychology
+  #           * Cognitive Modelling
+  #           * Machine Learning Project
+  #           * Information Visualization
+  #   design:
+  #     columns: '2'
+  # - block: experience
+  #   content:
+  #     title: Education
+  #     date_format: Jan 2006
+  #     items:
+  #       - title: Bachelor's Degree in Computer Science
+  #         company: University of XYZ
+  #         company_url: ''
+  #         company_logo: uva
+  #         location: City, Country
+  #         date_start: '2018-09-01'
+  #         date_end: '2021-06-01'
+  #         description: |2-
+  #           Courses included:
 
-        - title: SGI Research Fellow
-          company: Massachusets Institute of Technology
-          company_url: ''
-          company_logo: mit
-          location: ''
-          date_start: '2022-07-01'
-          date_end: '2022-09-01'
-          description:
+  #           * Data Structures and Algorithms
+  #           * Computer Networks
+  #           * Database Systems
+  #           * Software Engineering
 
-        - title: Teaching Assistent
-          company: University of Amsterdam
-          company_url: ''
-          company_logo: uva
-          location: Amsterdam, the Netherlands
-          date_start: '2023-11-01'
-          date_end: ''
-          description: |2-
-            Teaching of Bsc Artificial Intelligence courses:
+  #       # Add more education items here
 
-            * Introduction to Artificial Intelligence 
-            * Introduction to Cognitive Psychology
-            * Cognitive Modelling
-            * Machine Learning Project
-            * Information Visualization
-          
-    design:
-      columns: '2'
+  #   design:
+  #     columns: '2'
   # - block: accomplishments
   #   content:
   #     # Note: `&shy;` is used to add a 'soft' hyphen in a long heading.
@@ -176,33 +188,13 @@ sections:
   #     # Choose a layout view
   #     view: compact
   #     columns: '2'
-  - block: portfolio
-    id: projects
+  - block: markdown
+    id: featured_top
     content:
-      title: Projects
-      filters:
-        folders:
-          - project
-      # Default filter index (e.g. 0 corresponds to the first `filter_button` instance below).
-      default_button_index: 0
-      # Filter toolbar (optional).
-      # Add or remove as many filters (`filter_button` instances) as you like.
-      # To show all items, set `tag` to "*".
-      # To filter by a specific tag, set `tag` to an existing tag name.
-      # To remove the toolbar, delete the entire `filter_button` block.
-      # buttons:
-      #   - name: All
-      #     tag: '*'
-      #   - name: Deep Learning
-      #     tag: Deep Learning
-      #   - name: Other
-      #     tag: Demo
-    design:
-      # Choose how many columns the section has. Valid values: '1' or '2'.
-      columns: '1'
-      view: showcase
-      # For Showcase view, flip alternate rows?
-      flip_alt_rows: false
+      text: |
+        {{< featured_grid >}}
+
+  # Projects removed from homepage: project pages remain available under /project/ (kept but not listed on the homepage)
   # - block: markdown
   #   content:
   #     title: Gallery
@@ -211,19 +203,9 @@ sections:
   #       {{< gallery album="demo" >}}
   #   design:
   #     columns: '1'
-  # - block: collection
-  #   id: featured
-  #   content:
-  #     title: Featured Publications
-  #     filters:
-  #       folders:
-  #         - publication
-  #       featured_only: true
-  #   design:
-  #     columns: '2'
-  #     view: card
+
   - block: collection
-    id: featured
+    id: recent
     content:
       title: Recent Publications
       # text: |-
@@ -233,7 +215,8 @@ sections:
       filters:
         folders:
           - publication
-        exclude_featured: true
+        # Do not exclude featured items: featured publications should also appear in Recent Publications
+        exclude_featured: false
     design:
       columns: '2'
       view: citation

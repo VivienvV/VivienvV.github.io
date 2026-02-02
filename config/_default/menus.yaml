@@ -10,18 +10,19 @@ main:
   # - name: Posts
   #   url: '#posts'
   #   weight: 20
-  - name: Projects
-    url: '#projects'
-    weight: 30
+  # Projects menu removed per request
   # - name: Talks
   #   url: '#talks'
   #   weight: 40
   - name: Publications
-    url: '#featured'
+    url: '#featured_top'
     weight: 50
+  - name: Experience
+    url: '/experience/'
+    weight: 60
   # - name: Contact
   #   url: '#contact'
-  #   weight: 60
+  #   weight: 70
 
 # Link to a PDF of your resume/CV from the menu.
 # To enable, copy your resume/CV to `static/uploads/resume.pdf` and uncomment the lines below.
