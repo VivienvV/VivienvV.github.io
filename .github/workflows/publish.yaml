@@ -51,6 +51,22 @@ jobs:
         run: |
           echo "Hugo Cache Dir: $(hugo config | grep cachedir)"
           hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Debug generated site
+        run: |
+          echo "PWD: $(pwd)"
+          echo "Workspace listing (top-level):"
+          ls -la
+          if [ -d public ]; then
+            echo "public directory size and sample listing:"
+            du -sh public || true
+            echo "Count files in public: $(find public -type f | wc -l)"
+            echo "Any symlinks in public (if listed, they will be removed before upload):"
+            find public -type l -print || true
+            echo "Sample listing (first 200 lines):"
+            find public | sed -n '1,200p'
+          else
+            echo "public directory is missing"
+          fi
       - name: Prepare artifact (dereference symlinks)
         run: |
           mkdir -p public-for-artifact
